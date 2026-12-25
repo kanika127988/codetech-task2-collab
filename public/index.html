@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Collab — CodTech Task 2</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="dark">
+  <div id="auth-view" class="auth-shell">
+    <div class="glass-card auth-card">
+      <h1>Task Collab</h1>
+      <p class="muted">Shared Kanban board, assignments, and live task comments.</p>
+
+      <div class="tabs">
+        <button id="tab-login" class="tab active" type="button">Login</button>
+        <button id="tab-register" class="tab" type="button">Register</button>
+      </div>
+
+      <form id="auth-form" class="stack">
+        <label id="name-group" class="hidden">
+          <span>Full Name</span>
+          <input id="auth-name" type="text" placeholder="Kanika" />
+        </label>
+        <label>
+          <span>Email</span>
+          <input id="auth-email" type="email" required placeholder="you@example.com" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="auth-password" type="password" required minlength="6" placeholder="At least 6 characters" />
+        </label>
+        <button id="auth-submit" class="btn primary" type="submit">Login</button>
+        <p id="auth-error" class="error hidden"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-view" class="app-shell hidden">
+    <header class="topbar glass-card">
+      <div>
+        <h1>Task Collab</h1>
+        <span id="current-user-label" class="muted"></span>
+      </div>
+      <div class="topbar-actions">
+        <button id="open-create-btn" class="btn primary" type="button">+ New Task</button>
+        <button id="logout-btn" class="btn ghost" type="button">Logout</button>
+      </div>
+    </header>
+
+    <section class="filters glass-card">
+      <label>
+        <span>Status</span>
+        <select id="filter-status">
+          <option value="">All Statuses</option>
+          <option value="todo">To Do</option>
+          <option value="in_progress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+      </label>
+      <label>
+        <span>Assignee</span>
+        <select id="filter-assignee">
+          <option value="">All Teammates</option>
+        </select>
+      </label>
+      <span id="poll-status" class="muted">Live sync: active</span>
+    </section>
+
+    <main class="board">
+      <section class="column glass-card" data-status="todo">
+        <div class="column-header">
+          <h2>To Do</h2>
+          <span id="count-todo" class="badge">0</span>
+        </div>
+        <div id="col-todo" class="card-list"></div>
+      </section>
+
+      <section class="column glass-card" data-status="in_progress">
+        <div class="column-header">
+          <h2>In Progress</h2>
+          <span id="count-in_progress" class="badge">0</span>
+        </div>
+        <div id="col-in_progress" class="card-list"></div>
+      </section>
+
+      <section class="column glass-card" data-status="done">
+        <div class="column-header">
+          <h2>Done</h2>
+          <span id="count-done" class="badge">0</span>
+        </div>
+        <div id="col-done" class="card-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Create / Edit Task Modal -->
+  <dialog id="task-modal" class="modal glass-card">
+    <form id="task-form" class="stack" method="dialog">
+      <div class="modal-head">
+        <h2 id="task-modal-title">New Task</h2>
+        <button id="close-task-modal" class="btn ghost" type="button">✕</button>
+      </div>
+      <input id="task-id" type="hidden" />
+      <label>
+        <span>Title</span>
+        <input id="task-title" type="text" required placeholder="Implement API pagination" />
+      </label>
+      <label>
+        <span>Description</span>
+        <textarea id="task-description" rows="3" placeholder="Acceptance criteria, links, notes..."></textarea>
+      </label>
+      <div class="grid-2">
+        <label>
+          <span>Status</span>
+          <select id="task-status">
+            <option value="todo">To Do</option>
+            <option value="in_progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+        <label>
+          <span>Priority</span>
+          <select id="task-priority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid-2">
+        <label>
+          <span>Assignee</span>
+          <select id="task-assignee"></select>
+        </label>
+        <label>
+          <span>Due Date</span>
+          <input id="task-due-date" type="date" />
+        </label>
+      </div>
+      <p id="task-error" class="error hidden"></p>
+      <div class="modal-actions">
+        <button id="delete-task-btn" class="btn danger hidden" type="button">Delete</button>
+        <button class="btn primary" type="submit">Save Task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Comments Drawer / Modal -->
+  <dialog id="comments-modal" class="modal glass-card">
+    <div class="stack">
+      <div class="modal-head">
+        <div>
+          <h2 id="comments-task-title">Task Comments</h2>
+          <p id="comments-task-meta" class="muted"></p>
+        </div>
+        <button id="close-comments-modal" class="btn ghost" type="button">✕</button>
+      </div>
+      <div id="comments-list" class="comments-list"></div>
+      <form id="comment-form" class="comment-form">
+        <input id="comment-input" type="text" required placeholder="Write a team update..." />
+        <button class="btn primary" type="submit">Post</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
