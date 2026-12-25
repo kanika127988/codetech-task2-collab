@@ -47,3 +47,7 @@ codetech-task2-collab/
 ├── package.json         # Project metadata and npm scripts
 ├── server.js            # Express server, static hosting, and REST API routes
 └── README.md            # Project documentation
+
+- **Name:** S. Kanika
+- **Intern ID:** CIS1495
+- **Domain:** Full Stack Web Development
